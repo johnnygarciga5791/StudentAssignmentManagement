@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService">
+      <s:element name="RemainingProgress">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="total" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="completed" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemainingProgressResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemainingProgressResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompletionPercentage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="total" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="completed" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompletionPercentageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CompletionPercentageResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NextDueDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="dueDates" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="currentTime" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="NextDueDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="NextDueDateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="RemainingProgressSoapIn">
+    <wsdl:part name="parameters" element="tns:RemainingProgress" />
+  </wsdl:message>
+  <wsdl:message name="RemainingProgressSoapOut">
+    <wsdl:part name="parameters" element="tns:RemainingProgressResponse" />
+  </wsdl:message>
+  <wsdl:message name="CompletionPercentageSoapIn">
+    <wsdl:part name="parameters" element="tns:CompletionPercentage" />
+  </wsdl:message>
+  <wsdl:message name="CompletionPercentageSoapOut">
+    <wsdl:part name="parameters" element="tns:CompletionPercentageResponse" />
+  </wsdl:message>
+  <wsdl:message name="NextDueDateSoapIn">
+    <wsdl:part name="parameters" element="tns:NextDueDate" />
+  </wsdl:message>
+  <wsdl:message name="NextDueDateSoapOut">
+    <wsdl:part name="parameters" element="tns:NextDueDateResponse" />
+  </wsdl:message>
+  <wsdl:portType name="AssignmentProgressServiceSoap">
+    <wsdl:operation name="RemainingProgress">
+      <wsdl:input message="tns:RemainingProgressSoapIn" />
+      <wsdl:output message="tns:RemainingProgressSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CompletionPercentage">
+      <wsdl:input message="tns:CompletionPercentageSoapIn" />
+      <wsdl:output message="tns:CompletionPercentageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="NextDueDate">
+      <wsdl:input message="tns:NextDueDateSoapIn" />
+      <wsdl:output message="tns:NextDueDateSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AssignmentProgressServiceSoap" type="tns:AssignmentProgressServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RemainingProgress">
+      <soap:operation soapAction="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService/RemainingProgress" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletionPercentage">
+      <soap:operation soapAction="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService/CompletionPercentage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NextDueDate">
+      <soap:operation soapAction="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService/NextDueDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AssignmentProgressServiceSoap12" type="tns:AssignmentProgressServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RemainingProgress">
+      <soap12:operation soapAction="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService/RemainingProgress" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CompletionPercentage">
+      <soap12:operation soapAction="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService/CompletionPercentage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NextDueDate">
+      <soap12:operation soapAction="https://github.com/jgarciga/StudentAssignmentManagement/AssignmentProgressService/NextDueDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AssignmentProgressService">
+    <wsdl:port name="AssignmentProgressServiceSoap" binding="tns:AssignmentProgressServiceSoap">
+      <soap:address location="https://localhost:44305/AssignmentProgressService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AssignmentProgressServiceSoap12" binding="tns:AssignmentProgressServiceSoap12">
+      <soap12:address location="https://localhost:44305/AssignmentProgressService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

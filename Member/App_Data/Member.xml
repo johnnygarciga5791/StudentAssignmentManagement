@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Accounts>
+  <Account>
+    <Username>MemberASU</Username>
+    <Password>Uy6qvZV0iA2/drm4zACDLCCm7BE9aCKZVQ16bg80XiU=</Password>
+    <Role>Member</Role>
+  </Account>
+  <Account>
+    <Username>StaffASU</Username>
+    <Password>Uy6qvZV0iA2/drm4zACDLCCm7BE9aCKZVQ16bg80XiU=</Password>
+    <Role>Staff</Role>
+  </Account>
+</Accounts>

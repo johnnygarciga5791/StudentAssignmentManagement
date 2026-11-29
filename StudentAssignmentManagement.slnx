@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Local Components/">
+    <File Path="../../../OneDrive/Desktop/GradeReportService_Deploy/GradeReportService.svc" />
+    <File Path="../../../OneDrive/Desktop/GradeReportService_Deploy/GradeReportService.svc.cs" />
+    <File Path="../../../OneDrive/Desktop/GradeReportService_Deploy/IGradeReportService.cs" />
+  </Folder>
+  <Folder Name="/README/">
+    <File Path="README.txt" />
+  </Folder>
+  <Project Path="AssignmentProgressiveService/AssignmentProgressService.csproj" Id="b94507dc-37a5-4651-987e-9a10fe4e56c2" />
+  <Project Path="FindNearestDeadline/StudentGradeManager.csproj" Id="424596bf-3677-4178-9982-e209e0db373e" />
+  <Project Path="GradeCalculator/GradeCalculator - DLL.csproj" Id="000c3656-2245-46bc-aa7c-f39470252349" />
+  <Project Path="StudentAssignmentManagement.csproj" Id="57a8b9de-6832-44d6-b99d-d827967c6535" />
+</Solution>
